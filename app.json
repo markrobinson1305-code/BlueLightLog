@@ -1,35 +1,13 @@
 {
   "expo": {
-    "name": "BlueLightLog",
-    "slug": "BlueLightLog",
+    "name": "Blue Light Duty Log",
+    "slug": "blue-light-duty-log",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
-    "ios": {
-      "supportsTablet": true
-    },
+    "platforms": ["android"],
     "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
-      }
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    },
-    "extra": {
-      "eas": {
-        "projectId": "ae9e3130-fe54-42e3-8e1d-7e3dd2308675"
-      }
+      "package": "com.m3rk14.bluelightdutylog",
+      "versionCode": 1
     }
   }
 }
