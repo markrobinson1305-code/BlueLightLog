@@ -18,7 +18,7 @@
     ],
     "android": {
       "package": "com.m3rk14.bluelightdutylog",
-      "versionCode": 4
+      "versionCode": 6
     }
   }
 }
