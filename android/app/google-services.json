@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "830516489355",
+    "project_id": "bluelightdutylog",
+    "storage_bucket": "bluelightdutylog.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:830516489355:android:eb3c4b28232df34eaff88e",
+        "android_client_info": {
+          "package_name": "com.m3rk14.bluelightdutylog"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "830516489355-dtjuvcg51a8fe4k75627unfl4c5e4ku9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD7_MKMSs7V8cTr4OyVgb6PpVpUcCuUaPE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "830516489355-dtjuvcg51a8fe4k75627unfl4c5e4ku9.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

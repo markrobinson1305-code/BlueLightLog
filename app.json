@@ -2,19 +2,33 @@
   "expo": {
     "name": "Blue Light Duty Log",
     "slug": "blue-light-duty-log",
-    "version": "1.0.0",
+    "version": "0.10.30",
     "orientation": "portrait",
-    "platforms": [
-      "android"
-    ],
+    "platforms": ["android"],
+    "updates": {
+      "enabled": false
+    },
     "android": {
       "package": "com.m3rk14.bluelightdutylog",
-      "versionCode": 7
+      "versionCode": 20,
+      "permissions": ["com.android.vending.BILLING"]
     },
     "extra": {
       "eas": {
         "projectId": "667e31c3-1a0a-4815-8867-2391d3174e96"
       }
-    }
+    },
+    "plugins": [
+      "expo-font",
+      "@react-native-community/datetimepicker",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "googleServicesFile": "./google-services.json"
+          }
+        }
+      ]
+    ]
   }
 }
