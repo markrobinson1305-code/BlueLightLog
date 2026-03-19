@@ -2,16 +2,29 @@
   "expo": {
     "name": "Blue Light Duty Log",
     "slug": "blue-light-duty-log",
-    "version": "0.10.30",
-    "orientation": "portrait",
-    "platforms": ["android"],
+    "version": "1.11.38",
+    "icon": "./assets/icon.png",
+    "orientation": "default",
+    "platforms": [
+      "android"
+    ],
     "updates": {
-      "enabled": false
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/667e31c3-1a0a-4815-8867-2391d3174e96"
     },
+    "runtimeVersion": "1.11.38",
     "android": {
+      "icon": "./assets/icon.png",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#1a237e"
+      },
+      "permissions": [
+        "BILLING",
+        "BILLING"
+      ],
       "package": "com.m3rk14.bluelightdutylog",
-      "versionCode": 20,
-      "permissions": ["com.android.vending.BILLING"]
+      "versionCode": 82
     },
     "extra": {
       "eas": {
@@ -28,7 +41,14 @@
             "googleServicesFile": "./google-services.json"
           }
         }
-      ]
-    ]
+      ],
+      "react-native-iap",
+      "@react-native-google-signin/google-signin"
+    ],
+    "ios": {}
+  }
+  ,
+  "react-native-google-mobile-ads": {
+    "android_app_id": "ca-app-pub-3202361570964642~8967928838"
   }
 }
