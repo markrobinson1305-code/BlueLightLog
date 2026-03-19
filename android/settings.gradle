@@ -23,9 +23,8 @@ plugins {
 }
 
 extensions.configure(com.facebook.react.ReactSettingsExtension) { ex ->
-  // Force Expo autolinking command for consistent module sourceDir resolution
-  // across local and EAS cloud builds.
-  ex.autolinkLibrariesFromCommand(expoAutolinking.rnConfigCommand)
+  // Use RN community autolinking command in EAS cloud builds.
+  ex.autolinkLibrariesFromCommand()
 }
 expoAutolinking.useExpoModules()
 
