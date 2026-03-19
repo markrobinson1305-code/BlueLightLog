@@ -42,12 +42,6 @@
           }
         }
       ],
-      [
-        "react-native-google-mobile-ads",
-        {
-          "androidAppId": "ca-app-pub-3202361570964642~8967928838"
-        }
-      ],
       "react-native-iap",
       "@react-native-google-signin/google-signin"
     ],
