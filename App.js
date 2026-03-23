@@ -1,9 +1,9 @@
-import React, { Suspense, lazy, Component } from "react";
+import React, { Suspense, lazy, Component, useEffect } from "react";
 import { View, Text, StyleSheet, ScrollView } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-
-import { PremiumProvider } from "./src/context/PremiumContext";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as Updates from "expo-updates";
 
 // Defer loading Firebase + navigator until after first paint (helps isolate splash crash)
 const RootNavigator = lazy(() => import("./src/Navigation/RootNavigator"));
@@ -46,18 +46,56 @@ function LoadingFallback() {
   );
 }
 
+/** Remove legacy premium flag from storage (app is now fully free). */
+function useRemoveLegacyPremiumFlag() {
+  useEffect(() => {
+    (async () => {
+      try {
+        await AsyncStorage.removeItem("isPremium");
+      } catch (_) {
+        /* ignore */
+      }
+    })();
+  }, []);
+}
+
+/** If an EAS Update exists, fetch and reload so production builds actually run new JS. */
+function useOtaReloadIfAvailable() {
+  useEffect(() => {
+    if (__DEV__) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        if (!Updates.isEnabled) return;
+        // Brief delay helps first-launch network / expo-updates init on some devices.
+        await new Promise((r) => setTimeout(r, 400));
+        if (cancelled) return;
+        const check = await Updates.checkForUpdateAsync();
+        if (cancelled || !check.isAvailable) return;
+        await Updates.fetchUpdateAsync();
+        if (!cancelled) await Updates.reloadAsync();
+      } catch (e) {
+        console.warn("expo-updates:", e?.message ?? e);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+}
+
 export default function App() {
+  useRemoveLegacyPremiumFlag();
+  useOtaReloadIfAvailable();
   return (
     <SafeAreaProvider>
-      <PremiumProvider>
-        <AppErrorBoundary>
-          <Suspense fallback={<LoadingFallback />}>
-            <GestureHandlerRootView style={{ flex: 1 }}>
-              <RootNavigator />
-            </GestureHandlerRootView>
-          </Suspense>
-        </AppErrorBoundary>
-      </PremiumProvider>
+      <AppErrorBoundary>
+        <Suspense fallback={<LoadingFallback />}>
+          <GestureHandlerRootView style={{ flex: 1 }}>
+            <RootNavigator />
+          </GestureHandlerRootView>
+        </Suspense>
+      </AppErrorBoundary>
     </SafeAreaProvider>
   );
 }

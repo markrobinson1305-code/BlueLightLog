@@ -47,7 +47,6 @@ mapNodeModuleAndroidProject(':react-native-community_datetimepicker', '../node_m
 mapNodeModuleAndroidProject(':react-native-community_netinfo', '../node_modules/@react-native-community/netinfo/android')
 mapNodeModuleAndroidProject(':react-native-google-signin_google-signin', '../node_modules/@react-native-google-signin/google-signin/android')
 mapNodeModuleAndroidProject(':react-native-gesture-handler', '../node_modules/react-native-gesture-handler/android')
-mapNodeModuleAndroidProject(':react-native-iap', '../node_modules/react-native-iap/android')
+mapNodeModuleAndroidProject(':react-native-google-mobile-ads', '../node_modules/react-native-google-mobile-ads/android')
 mapNodeModuleAndroidProject(':react-native-safe-area-context', '../node_modules/react-native-safe-area-context/android')
 mapNodeModuleAndroidProject(':react-native-screens', '../node_modules/react-native-screens/android')
-mapNodeModuleAndroidProject(':react-native-nitro-modules', '../node_modules/react-native-nitro-modules/android')

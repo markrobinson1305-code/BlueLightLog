@@ -52,6 +52,12 @@
         "changesNotSentForReview": true
       }
     },
-    "production": {}
+    "production": {
+      "android": {
+        "track": "production",
+        "releaseStatus": "completed",
+        "changesNotSentForReview": true
+      }
+    }
   }
 }

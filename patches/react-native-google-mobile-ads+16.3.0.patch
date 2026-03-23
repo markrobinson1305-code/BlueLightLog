@@ -1,0 +1,136 @@
+diff --git a/node_modules/react-native-google-mobile-ads/android/src/main/java/io/invertase/googlemobileads/ReactNativeAppModule.java b/node_modules/react-native-google-mobile-ads/android/src/main/java/io/invertase/googlemobileads/ReactNativeAppModule.java
+index 7713e7d..98b762c 100644
+--- a/node_modules/react-native-google-mobile-ads/android/src/main/java/io/invertase/googlemobileads/ReactNativeAppModule.java
++++ b/node_modules/react-native-google-mobile-ads/android/src/main/java/io/invertase/googlemobileads/ReactNativeAppModule.java
+@@ -26,13 +26,19 @@ import io.invertase.googlemobileads.common.ReactNativeEvent;
+ import io.invertase.googlemobileads.common.ReactNativeEventEmitter;
+ import io.invertase.googlemobileads.common.ReactNativeJSON;
+ import io.invertase.googlemobileads.common.ReactNativeMeta;
++import io.invertase.googlemobileads.common.ReactNativeModule;
+ import io.invertase.googlemobileads.common.ReactNativePreferences;
+ 
+-public class ReactNativeAppModule extends NativeAppModuleSpec {
+-  public static final String NAME = NativeAppModuleSpec.NAME;
++/**
++ * App/event bridge for the ads SDK. Uses {@link ReactNativeModule} instead of codegen
++ * {@code NativeAppModuleSpec} so Android builds succeed when TurboModule codegen output is not on
++ * the library classpath (RN 0.81 + old architecture / EAS).
++ */
++public class ReactNativeAppModule extends ReactNativeModule {
++  public static final String NAME = "RNAppModule";
+ 
+   ReactNativeAppModule(ReactApplicationContext reactContext) {
+-    super(reactContext);
++    super(reactContext, NAME);
+   }
+ 
+   @Override
+@@ -41,39 +47,33 @@ public class ReactNativeAppModule extends NativeAppModuleSpec {
+     ReactNativeEventEmitter.getSharedInstance().attachReactContext(getReactApplicationContext());
+   }
+ 
+-  @Override
+   @ReactMethod
+   public void initializeApp(ReadableMap options, ReadableMap appConfig, Promise promise) {
+     promise.resolve(options);
+   }
+ 
+-  @Override
+   @ReactMethod
+   public void setAutomaticDataCollectionEnabled(String appName, boolean enabled) {
+     // No-op for ads module
+   }
+ 
+-  @Override
+   @ReactMethod
+   public void deleteApp(String appName, Promise promise) {
+     promise.resolve(null);
+   }
+ 
+-  @Override
+   @ReactMethod
+   public void eventsNotifyReady(boolean ready) {
+     ReactNativeEventEmitter emitter = ReactNativeEventEmitter.getSharedInstance();
+     emitter.notifyJsReady(ready);
+   }
+ 
+-  @Override
+   @ReactMethod
+   public void eventsGetListeners(Promise promise) {
+     ReactNativeEventEmitter emitter = ReactNativeEventEmitter.getSharedInstance();
+     promise.resolve(emitter.getListenersMap());
+   }
+ 
+-  @Override
+   @ReactMethod
+   public void eventsPing(String eventName, ReadableMap eventBody, Promise promise) {
+     ReactNativeEventEmitter emitter = ReactNativeEventEmitter.getSharedInstance();
+@@ -82,68 +82,58 @@ public class ReactNativeAppModule extends NativeAppModuleSpec {
+     promise.resolve(RCTConvert.readableMapToWritableMap(eventBody));
+   }
+ 
+-  @Override
+   @ReactMethod
+   public void eventsAddListener(String eventName) {
+     ReactNativeEventEmitter emitter = ReactNativeEventEmitter.getSharedInstance();
+     emitter.addListener(eventName);
+   }
+ 
+-  @Override
+   @ReactMethod
+   public void eventsRemoveListener(String eventName, boolean all) {
+     ReactNativeEventEmitter emitter = ReactNativeEventEmitter.getSharedInstance();
+     emitter.removeListener(eventName, all);
+   }
+ 
+-  @Override
+   @ReactMethod
+   public void addListener(String eventName) {
+     // Keep: Required for RN built in Event Emitter Calls.
+   }
+ 
+-  @Override
+   @ReactMethod
+   public void removeListeners(double count) {
+     // Keep: Required for RN built in Event Emitter Calls.
+   }
+ 
+   /** ------------------ META ------------------ */
+-  @Override
+   @ReactMethod
+   public void metaGetAll(Promise promise) {
+     promise.resolve(ReactNativeMeta.getSharedInstance().getAll());
+   }
+ 
+   /** ------------------ JSON ------------------ */
+-  @Override
+   @ReactMethod
+   public void jsonGetAll(Promise promise) {
+     promise.resolve(ReactNativeJSON.getSharedInstance().getAll());
+   }
+ 
+   /** ------------------ PREFERENCES ------------------ */
+-  @Override
+   @ReactMethod
+   public void preferencesSetBool(String key, boolean value, Promise promise) {
+     ReactNativePreferences.getSharedInstance().setBooleanValue(key, value);
+     promise.resolve(null);
+   }
+ 
+-  @Override
+   @ReactMethod
+   public void preferencesSetString(String key, String value, Promise promise) {
+     ReactNativePreferences.getSharedInstance().setStringValue(key, value);
+     promise.resolve(null);
+   }
+ 
+-  @Override
+   @ReactMethod
+   public void preferencesGetAll(Promise promise) {
+     promise.resolve(ReactNativePreferences.getSharedInstance().getAll());
+   }
+ 
+-  @Override
+   @ReactMethod
+   public void preferencesClearAll(Promise promise) {
+     ReactNativePreferences.getSharedInstance().clearAll();

@@ -8,6 +8,11 @@ node_modules/
 dist/
 web-build/
 
+# Native / Android build (safe to delete; regenerated on build)
+android/app/build/
+android/app/.cxx/
+android/.gradle/
+
 # Native
 *.orig.*
 *.jks
@@ -18,6 +23,13 @@ web-build/
 
 # Metro
 .metro-health-check*
+
+# Export / build output
+out/
+
+# Firebase debug
+**/firebase-debug*.log
+**/firebase-debug.log
 
 # debug
 npm-debug.*
