@@ -45,3 +45,11 @@ yarn-error.*
 
 # typescript
 *.tsbuildinfo
+
+# IDE / local EAS logs (don't commit)
+.idea/
+.eas-archive/
+eas-log*.txt
+eas-gradle-latest*.txt
+splash-crash-log.txt
+/eas
