@@ -1,0 +1,17 @@
+---
+description: When user says "build", ask about auto-upload to internal track and provide the command
+alwaysApply: true
+---
+
+# Build and Auto-Upload to Play Internal Track
+
+When the user says **"build"** or asks to build the Android app:
+
+1. **Ask**: "Do you want this build to auto-upload to the Play Console internal track?"
+2. If yes (or they confirm), **give the command**:
+   - **Internal / dev** (`dev` profile → Play internal):  
+     `eas build --platform android --profile dev --auto-submit`
+   - **Production** (Play production track):  
+     `eas build --platform android --profile production --auto-submit`
+
+Submit profiles in `eas.json` are `dev` (internal) and `production`. Without `--auto-submit`, the build completes but does not upload to Play Console.

@@ -4,21 +4,10 @@
     "appVersionSource": "remote"
   },
   "build": {
-    "development": {
+    "dev": {
       "distribution": "internal",
       "autoIncrement": true,
       "channel": "development",
-      "env": {
-        "EXPO_USE_COMMUNITY_AUTOLINKING": "1"
-      },
-      "android": {
-        "buildType": "app-bundle"
-      }
-    },
-    "preview": {
-      "distribution": "internal",
-      "autoIncrement": true,
-      "channel": "preview",
       "env": {
         "EXPO_USE_COMMUNITY_AUTOLINKING": "1"
       },
@@ -38,14 +27,7 @@
     }
   },
   "submit": {
-    "development": {
-      "android": {
-        "track": "internal",
-        "releaseStatus": "completed",
-        "changesNotSentForReview": true
-      }
-    },
-    "preview": {
+    "dev": {
       "android": {
         "track": "internal",
         "releaseStatus": "completed",

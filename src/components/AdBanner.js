@@ -4,7 +4,8 @@ import { BannerAd, BannerAdSize } from "react-native-google-mobile-ads";
 import { getAndroidBannerUnitId } from "../config/ads";
 
 /**
- * Anchored adaptive banner fixed below the tab bar.
+ * Anchored adaptive banner below the tab bar.
+ * Uses standard (non-large) anchored adaptive — shorter than LARGE_ANCHORED_ADAPTIVE_BANNER.
  */
 export default function AdBanner({ theme }) {
   const borderColor = theme?.inputBorder ?? "#ddd";
@@ -14,7 +15,7 @@ export default function AdBanner({ theme }) {
     <View style={[styles.wrap, { borderTopColor: borderColor, backgroundColor: bg }]}>
       <BannerAd
         unitId={getAndroidBannerUnitId()}
-        size={BannerAdSize.LARGE_ANCHORED_ADAPTIVE_BANNER}
+        size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
       />
     </View>
   );

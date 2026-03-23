@@ -67,10 +67,30 @@ function useOtaReloadIfAvailable() {
     (async () => {
       try {
         if (!Updates.isEnabled) return;
+        // Bare / older Android builds may not embed `expo-channel-name`; then no EAS channel
+        // matches and OTA always looks "stuck". Default to production when channel is missing.
+        try {
+          if (
+            Updates.channel == null &&
+            typeof Updates.setUpdateRequestHeadersOverride === "function"
+          ) {
+            Updates.setUpdateRequestHeadersOverride({
+              "expo-channel-name": "production",
+            });
+          }
+        } catch (_) {
+          /* ignore */
+        }
         // Brief delay helps first-launch network / expo-updates init on some devices.
         await new Promise((r) => setTimeout(r, 400));
         if (cancelled) return;
-        const check = await Updates.checkForUpdateAsync();
+        let check = await Updates.checkForUpdateAsync();
+        if (cancelled || !check.isAvailable) {
+          // Retry once — cold start + slow network often misses the first check.
+          await new Promise((r) => setTimeout(r, 2500));
+          if (cancelled) return;
+          check = await Updates.checkForUpdateAsync();
+        }
         if (cancelled || !check.isAvailable) return;
         await Updates.fetchUpdateAsync();
         if (!cancelled) await Updates.reloadAsync();

@@ -57,6 +57,16 @@ function getGoogleSignin() {
   return cachedGoogleSignin;
 }
 
+function withTimeout(promise, ms, message) {
+  let timer;
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error(message)), ms);
+    }),
+  ]).finally(() => clearTimeout(timer));
+}
+
 function fakeStartFinishForHours(hours, index) {
   const h = hours;
   const variant = index % 3;
@@ -152,7 +162,19 @@ export default function SettingsScreen({
   /** Waits for `auth.currentUser` (required for tokens + Firestore). */
   const resolveSignedInUser = async () => getResolvedFirebaseUser();
 
-  /** Manual OTA pull — internal APKs are often `preview` channel; `eas update --channel production` will not reach them. */
+  useEffect(() => {
+    const GoogleSignin = getGoogleSignin();
+    if (!GoogleSignin || !GOOGLE_WEB_CLIENT_ID || GOOGLE_WEB_CLIENT_ID.includes("xxxxxxxxxx")) {
+      return;
+    }
+    try {
+      GoogleSignin.configure({ webClientId: GOOGLE_WEB_CLIENT_ID });
+    } catch (_) {
+      // Ignore: we'll show a clear error when user taps sign-in.
+    }
+  }, []);
+
+  /** Manual OTA pull — internal APKs use `development` channel; production OTAs won't reach them. */
   const checkForOtaNow = async () => {
     if (__DEV__) {
       Alert.alert(
@@ -170,6 +192,18 @@ export default function SettingsScreen({
     }
     try {
       setOtaChecking(true);
+      try {
+        if (
+          Updates.channel == null &&
+          typeof Updates.setUpdateRequestHeadersOverride === "function"
+        ) {
+          Updates.setUpdateRequestHeadersOverride({
+            "expo-channel-name": "production",
+          });
+        }
+      } catch (_) {
+        /* ignore */
+      }
       const result = await Updates.checkForUpdateAsync();
       if (!result.isAvailable) {
         Alert.alert("Already on latest", "You're up to date.");
@@ -230,16 +264,37 @@ export default function SettingsScreen({
       return;
     }
 
+    const getErrorText = (err) => {
+      const code = String(err?.code || "");
+      if (code.includes("SIGN_IN_CANCELLED")) return "Sign-in cancelled.";
+      if (code.includes("IN_PROGRESS")) return "Sign-in already in progress.";
+      if (code.includes("PLAY_SERVICES_NOT_AVAILABLE")) {
+        return "Google Play Services is unavailable or out of date on this device.";
+      }
+      if (code.includes("DEVELOPER_ERROR") || code === "10") {
+        return "Google Sign-In configuration error (OAuth/SHA). Reinstall from latest Play build and verify Firebase OAuth setup.";
+      }
+      return err?.message || "Please try again.";
+    };
+
     setSigningIn(true);
     try {
-      GoogleSignin.configure({ webClientId: GOOGLE_WEB_CLIENT_ID });
-      await GoogleSignin.hasPlayServices();
-      const signInResult = await GoogleSignin.signIn();
+      // Keep checks bounded so users don't wait indefinitely when Play Services is flaky.
+      await withTimeout(
+        GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true }),
+        10000,
+        "Timed out while checking Google Play Services."
+      );
+      const signInResult = await withTimeout(
+        GoogleSignin.signIn(),
+        20000,
+        "Timed out while opening Google Sign-In."
+      );
       if (!signInResult?.data) {
         setSigningIn(false);
         return;
       }
-      const { idToken } = await GoogleSignin.getTokens();
+      const idToken = signInResult?.data?.idToken || (await GoogleSignin.getTokens())?.idToken;
       if (!idToken) {
         Alert.alert("Google Sign-In failed", "Could not get sign-in token.");
         setSigningIn(false);
@@ -248,7 +303,7 @@ export default function SettingsScreen({
       const credential = GoogleAuthProvider.credential(idToken);
       await signInWithCredential(auth, credential);
     } catch (err) {
-      Alert.alert("Google Sign-In failed", err?.message ?? "Please try again.");
+      Alert.alert("Google Sign-In failed", getErrorText(err));
     } finally {
       setSigningIn(false);
     }
@@ -286,6 +341,18 @@ export default function SettingsScreen({
 
   const enableCloud = async () => {
     try {
+      // Fast path: if there's clearly no session yet, don't wait up to 20s.
+      const current = auth.currentUser;
+      if (!current) {
+        Alert.alert(
+          "Sign in",
+          "Sign in with Google or email to use cloud backup."
+        );
+        setPendingActionAfterSignIn("cloud");
+        setSignInStep("signin");
+        return;
+      }
+
       const u = await resolveSignedInUser();
       if (!u) {
         Alert.alert(

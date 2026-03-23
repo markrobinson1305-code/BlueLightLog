@@ -334,7 +334,7 @@ export default function HomeScreen({
         {editingShift ? "Edit shift" : "Add Shift"}
       </Text>
 
-      <Text style={{ color: theme.text }}>
+      <Text style={{ color: theme.text, marginBottom: 12 }}>
         This Week: {thisWeekTotal} hrs
       </Text>
 

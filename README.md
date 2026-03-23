@@ -1,35 +1,60 @@
 ## EAS build & OTA update cheatsheet
 
-### Branch mapping
 
-- **development build profile** → `dev` update branch  
-- **preview build profile** → `preview` update branch (Play internal testing)  
-- **production build profile** → `production` update branch (live users)
+
+### Branch / channel mapping
+
+
+
+- **`dev` profile** → `development` update channel (internal / dev installs)
+
+- **`production` profile** → `production` update channel (live users)
+
+
 
 ### Common commands
 
-- **Dev build (installed directly on device)**  
-  ```bash
-  eas build --platform android --profile development 
-  ```
 
-- **Internal testing build (Play internal, production-like)**  
-  ```bash
-  eas build --platform android --profile preview --auto-submit
-  ```
 
-- **Production build (for real release)**  
+- **Dev / internal build (Play internal or direct install)**  
+
   ```bash
+
+  eas build --platform android --profile dev --auto-submit
+
+  ```  
+
+  Omit `--auto-submit` if you only want the artifact, not Play upload.
+
+
+
+- **Production build (store release)**  
+
+  ```bash
+
   eas build --platform android --profile production --auto-submit
+
   ```
 
-- **Push JS-only OTA update to internal testers**  
+
+
+- **Push JS-only OTA to internal / dev installs**  
+
   ```bash
-  eas update --branch preview --message "Bugfixes"
+
+  eas update --branch development --message "Bugfixes"
+
   ```
 
-- **Push JS-only OTA update to production users**  
+
+
+- **Push JS-only OTA to production users**  
+
   ```bash
+
   eas update --branch production --message "Bugfixes"
+
   ```
+
+
 

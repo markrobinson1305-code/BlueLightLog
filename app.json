@@ -29,7 +29,8 @@
     "extra": {
       "eas": {
         "projectId": "667e31c3-1a0a-4815-8867-2391d3174e96"
-      }
+      },
+      "admobAndroidBannerUnitId": "ca-app-pub-3202361570964642/8364652970"
     },
     "plugins": [
       "expo-font",
